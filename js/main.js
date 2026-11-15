@@ -1,5 +1,5 @@
 /**
- * Lama Studio — main.js
+ * d.web - main.js
  * Vanilla JavaScript
  * Small, independent functions for each interaction.
  */

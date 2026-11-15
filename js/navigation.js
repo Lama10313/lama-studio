@@ -1,5 +1,5 @@
 /**
- * Lama Studio — navigation.js
+ * d.web - navigation.js
  * Handles desktop/mobile navigation.
  */
 
