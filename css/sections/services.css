@@ -21,49 +21,87 @@
   }
 }
 
-
-
-.features {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+.services-heading {
+  margin-bottom: clamp(26px, 3vw, 38px);
 }
 
-@media (max-width: 950px) {
-  .features {
+.services-heading .section-eyebrow {
+  margin-bottom: 14px;
+}
+
+.services-heading h2 {
+  font-size: clamp(36px, 4.6vw, 60px);
+  text-wrap: balance;
+}
+
+.services .features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.service-card {
+  padding: clamp(22px, 2.4vw, 32px);
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.service-title {
+  margin: 20px 0 10px;
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.service-card p {
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover {
+    border-color: color-mix(in srgb, var(--yellow) 40%, transparent);
+    background-color: var(--black-light);
+  }
+}
+
+@media (max-width: 900px) {
+  .services .features {
     grid-template-columns: 1fr;
   }
 
-  .services-container {
-    width: min(
-      calc(100% - 48px),
-      760px
-    );
+  .service-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-content: start;
+    gap: 8px 20px;
+  }
+
+  .service-card .service-icon {
+    grid-row: span 2;
+  }
+
+  .service-title {
+    margin: 0;
   }
 }
 
 @media (max-width: 600px) {
-  .services-container {
-    width: min(
-      calc(100% - 36px),
-      760px
-    );
-  }
-
-  .services-heading {
-    margin-bottom: 40px;
-  }
-
   .service-card {
-    padding: 26px;
+    grid-template-columns: 44px 1fr;
+    align-items: center;
+    gap: 12px 14px;
+    padding: clamp(18px, 5vw, 24px);
   }
 
-  .service-title {
-    font-size: 24px;
+  .service-card .service-icon {
+    grid-row: auto;
+  }
+
+  .service-card p {
+    grid-column: 1 / -1;
   }
 }
-
-
 
 /* =========================================================
    SERVICE ICON — outlined, minimal
