@@ -172,7 +172,7 @@ backface-visibility: hidden;
 =========================================================
 */
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
 
   .menu-toggle {
     display: flex;

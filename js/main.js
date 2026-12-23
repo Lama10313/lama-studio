@@ -211,6 +211,37 @@ function initFooterYear() {
 
 
 /* =========================================================
+   PROJECT FILTER
+========================================================= */
+
+function initProjectFilters() {
+
+  const buttons = document.querySelectorAll("[data-project-filter]");
+  const cards = document.querySelectorAll("[data-project-category]");
+
+  if (!buttons.length || !cards.length) return;
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const category = button.dataset.projectFilter;
+
+      buttons.forEach((item) => {
+        const isActive = item === button;
+        item.classList.toggle("is-active", isActive);
+        item.setAttribute("aria-pressed", String(isActive));
+      });
+
+      cards.forEach((card) => {
+        const categories = card.dataset.projectCategory.split(" ");
+        card.hidden = category !== "alle" && !categories.includes(category);
+      });
+    });
+  });
+
+}
+
+
+/* =========================================================
    PROJECT IMAGE LIGHTBOX
 ========================================================= */
 
@@ -482,6 +513,7 @@ function init() {
   initContactForm();
   initFooterYear();
   initTestimonials();
+  initProjectFilters();
   initProjectLightbox();
   initScrollSpy();
 

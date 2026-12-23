@@ -20,7 +20,7 @@
 }
 
 main section[id] {
-  scroll-margin-top: 44px;
+  scroll-margin-top: var(--anchor-offset);
 }
 
 :focus-visible {

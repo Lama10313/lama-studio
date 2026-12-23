@@ -238,18 +238,18 @@
           >
 
             <span class="hero-line hero-reveal">
-              Nettsider og design
+              Nettsider og design som styrker
             </span>
 
             <span class="hero-line hero-line--accent hero-reveal">
-              tilpasset dine behov.
+              din bedrift.
             </span>
 
           </h1>
 
 
           <p class="hero-description hero-reveal">
-            Profesjonelle nettsider, brukervennlig UX/UI-design og grafisk design for privatpersoner og små og mellomstore bedrifter.
+            Profesjonelle nettsider, brukervennlig UX/UI-design og visuell identitet – tilpasset din bedrift, dine mål og dine kunder.
             
           </p>
 
@@ -262,7 +262,7 @@
             >
 
               <span>
-                Fortell om prosjektet
+                Få et uforpliktende tilbud
               </span>
 
               <svg
@@ -339,20 +339,25 @@
                 viewBox="0 0 24 24"
                 focusable="false"
               >
-                <path d="M12 19l7-7 3 3-7 7-3-3z"/>
-                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
-                <path d="M2 2l7.586 7.586"/>
-                <circle
-                  cx="11"
-                  cy="11"
-                  r="2"
+                <polyline points="8 6 3 12 8 18"/>
+                <polyline points="16 6 21 12 16 18"/>
+                <line
+                  x1="13"
+                  y1="4"
+                  x2="11"
+                  y2="20"
                 />
               </svg>
 
             </div>
 
-            <h3 class="service-title">Grafisk design</h3>
-            <p>Logo, visuell profil og materiell for trykk og digitale flater gir bedriften din et gjenkjennelig uttrykk.</p>
+            <h3 class="service-title">Webdesign og utvikling</h3>
+            <p>Moderne og profesjonelle nettsider tilpasset bedriftens behov.</p>
+            <ul class="service-list">
+              <li>Skreddersydde nettsider</li>
+              <li>Responsivt design</li>
+              <li>Grunnleggende SEO</li>
+            </ul>
 
           </article>
 
@@ -396,7 +401,12 @@
             </div>
 
             <h3 class="service-title">UX/UI-design</h3>
-            <p>Tydelige menyer og intuitive skjermbilder hjelper brukerne med å finne frem og fullføre oppgaver i apper og på nett.</p>
+            <p>Brukervennlige og intuitive grensesnitt for apper og digitale produkter.</p>
+            <ul class="service-list">
+              <li>Brukeropplevelse og interaksjonsdesign</li>
+              <li>App- og grensesnittdesign</li>
+              <li>Wireframes og prototyper</li>
+            </ul>
 
           </article>
 
@@ -414,20 +424,25 @@
                 viewBox="0 0 24 24"
                 focusable="false"
               >
-                <polyline points="8 6 3 12 8 18"/>
-                <polyline points="16 6 21 12 16 18"/>
-                <line
-                  x1="13"
-                  y1="4"
-                  x2="11"
-                  y2="20"
+                <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+                <path d="M2 2l7.586 7.586"/>
+                <circle
+                  cx="11"
+                  cy="11"
+                  r="2"
                 />
               </svg>
 
             </div>
 
-            <h3 class="service-title">Nettsider</h3>
-            <p>Responsive nettsider som viser hva du tilbyr og gjør det enkelt å ta kontakt fra mobil og PC.</p>
+            <h3 class="service-title">Grafisk design</h3>
+            <p>Visuell identitet som gjør bedriften synlig og gjenkjennelig.</p>
+            <ul class="service-list">
+              <li>Logo og visuell identitet</li>
+              <li>Markedsføringsmateriell</li>
+              <li>Digitalt design og trykksaker</li>
+            </ul>
 
           </article>
 
@@ -458,15 +473,23 @@
           </p>
 
           <h2 id="projects-title">
-            Utvalgte arbeider.
+            Utvalgte prosjekter
           </h2>
 
         </header>
+
+        <div class="projects-filter" role="group" aria-label="Filtrer prosjekter">
+          <button class="projects-filter-button is-active" type="button" data-project-filter="alle" aria-pressed="true">Alle</button>
+          <button class="projects-filter-button" type="button" data-project-filter="grafisk-design" aria-pressed="false">Grafisk design</button>
+          <button class="projects-filter-button" type="button" data-project-filter="ux-ui" aria-pressed="false">UX/UI-design</button>
+          <button class="projects-filter-button" type="button" data-project-filter="nettsider" aria-pressed="false">Nettsider</button>
+        </div>
 
         <div class="projects-grid">
 
           <a
             class="project-card project-card--featured"
+            data-project-category="ux-ui nettsider"
             href="https://trenfotball.no/"
             target="_blank"
             rel="noopener noreferrer"
@@ -485,7 +508,7 @@
 
 
             <div class="project-card-content">
-              <p class="project-card-type">UX/UI-design · Webdesign</p>
+              <p class="project-card-type">UX/UI-design · Nettsider</p>
               <h3>TrenFotball</h3>
               <p class="project-card-description">En plattform der fotballtrenere kan finne øvelser og planlegge treningsøkter.</p>
             </div>
@@ -494,6 +517,7 @@
 
           <a
             class="project-card project-card--featured"
+            data-project-category="ux-ui"
             href="decision-tree.html"
             aria-label="Decision Tree – Les om prosjektet"
           >
@@ -517,7 +541,7 @@
 
           </a>
 
-          <article class="project-card project-card--graphic project-card--mc">
+          <article class="project-card project-card--graphic project-card--mc" data-project-category="grafisk-design">
 
             <div class="project-card-image">
 
@@ -548,7 +572,7 @@
 
           </article>
 
-          <article class="project-card project-card--graphic project-card--business">
+          <article class="project-card project-card--graphic project-card--business" data-project-category="grafisk-design">
 
             <div class="project-card-image">
 
@@ -579,7 +603,7 @@
 
           </article>
 
-          <article class="project-card project-card--graphic project-card--shirt">
+          <article class="project-card project-card--graphic project-card--shirt" data-project-category="grafisk-design">
 
             <div class="project-card-image">
 
@@ -682,11 +706,11 @@
             <div class="process-content">
 
               <h3>
-                Forstå behovet
+                Kartlegging
               </h3>
 
               <p>
-                Behov, ønsker og mål avklares for å finne riktig retning for prosjektet.
+                Behov, mål og forventninger avklares.
               </p>
 
             </div>
@@ -727,11 +751,11 @@
             <div class="process-content">
 
               <h3>
-                Planlegge
+                Konsept
               </h3>
 
               <p>
-                Omfang, pris, leveranser og tidsplan avtales før arbeidet starter.
+                Retning, struktur og visuelle idéer utvikles.
               </p>
 
             </div>
@@ -772,11 +796,11 @@
             <div class="process-content">
 
               <h3>
-                Designe og utvikle
+                Design
               </h3>
 
               <p>
-                Løsningen utformes med fokus på funksjon, kvalitet og et helhetlig visuelt uttrykk.
+                Konseptet formes til en gjennomarbeidet visuell løsning.
               </p>
 
             </div>
@@ -796,8 +820,8 @@
             </div>
 
             <div class="process-content">
-              <h3>Teste og kvalitetssikre</h3>
-              <p>Arbeidet gjennomgås og kontrolleres ut fra prosjektets krav, med nødvendige justeringer før levering.</p>
+              <h3>Realisering</h3>
+              <p>Løsningen ferdigstilles, testes og kvalitetssikres.</p>
             </div>
 
           </li>
@@ -836,11 +860,11 @@
             <div class="process-content">
 
               <h3>
-                Levere
+                Levering
               </h3>
 
               <p>
-                Det ferdige arbeidet leveres i avtalt format, klart til bruk.
+                Ferdig løsning leveres klar til bruk.
               </p>
 
             </div>
@@ -873,7 +897,7 @@
           </p>
 
           <h2 id="testimonials-title">
-            Hva kundene sier.
+            Hva kundene sier
           </h2>
 
         </header>

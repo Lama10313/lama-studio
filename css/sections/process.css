@@ -7,39 +7,19 @@
   width: 100%;
 }
 
-@media (min-width: 521px) {
-  .process.section {
-    padding-block: 56px;
-  }
-}
-
-@media (min-width: 1025px) {
-  .process.section {
-    padding-block: 72px;
-  }
-}
-
-@media (max-width: 520px) {
-  .process.section {
-    padding-top: 48px;
-    padding-bottom: 48px;
-  }
-}
-
-
 /* Heading: left aligned like the other sections */
 
 .process-heading {
   max-width: 760px;
-  margin: 0 0 64px;
+  margin: 0 0 var(--heading-content-gap);
   text-align: left;
 }
 
 .process-heading .section-eyebrow {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin: 0 0 16px;
+  gap: var(--eyebrow-heading-gap);
+  margin: 0 0 var(--eyebrow-heading-gap);
   color: var(--yellow);
   font-size: 0.8rem;
   font-weight: 700;
@@ -76,7 +56,7 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 24px;
+  gap: var(--card-gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -211,8 +191,8 @@
 @media (max-width: 1150px) {
   .process-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 40px;
-    row-gap: 42px;
+    column-gap: var(--card-gap);
+    row-gap: var(--card-gap);
   }
 
   .process-list::before {
@@ -241,12 +221,12 @@
   }
 
   .process-heading {
-    margin-bottom: 36px;
+    margin-bottom: var(--heading-content-gap-mobile);
   }
 
   .process-list {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: var(--card-gap-mobile);
   }
 
   .process-step {

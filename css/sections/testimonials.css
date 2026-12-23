@@ -12,31 +12,15 @@
   );
 }
 
-.testimonials.section {
-  padding-block: 32px 40px;
-}
-
-@media (max-width: 520px) {
-  .testimonials.section {
-    padding-block: 24px 32px;
-  }
-}
-
 .testimonials .section-heading {
-  margin-bottom: 40px;
-}
-
-@media (max-width: 600px) {
-  .testimonials .section-heading {
-    margin-bottom: 32px;
-  }
+  margin-bottom: var(--heading-content-gap);
 }
 
 .testimonials-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
-  gap: 1rem;
+  gap: var(--card-gap);
 }
 
 .testimonial-card {

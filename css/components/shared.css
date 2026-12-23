@@ -7,9 +7,9 @@
   display: flex;
   align-items: center;
 
-  gap: 12px;
+  gap: var(--eyebrow-heading-gap);
 
-  margin-bottom: 20px;
+  margin-bottom: var(--eyebrow-heading-gap);
 
   color: var(--yellow);
 
@@ -36,7 +36,7 @@
 
 .section-heading {
   max-width: 780px;
-  margin-bottom: 60px;
+  margin-bottom: var(--heading-content-gap);
 }
 
 .section-heading h2 {
@@ -62,7 +62,7 @@
 @media (max-width: 600px) {
 
   .section-heading {
-    margin-bottom: 40px;
+    margin-bottom: var(--heading-content-gap-mobile);
   }
 
 }
@@ -100,7 +100,7 @@
 
 .testimonial-card {
   position: relative;
-  padding: 40px;
+  padding: var(--card-padding);
 
   transition:
     border-color var(--transition),

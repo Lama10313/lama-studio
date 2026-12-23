@@ -48,6 +48,26 @@
 
 
   /* =========================
+     SPACING
+  ========================== */
+
+  --section-block: 48px;
+  --section-gap: 96px;
+  --heading-content-gap: 32px;
+  --eyebrow-heading-gap: 12px;
+  --card-gap: 24px;
+  --card-padding: 24px;
+  --footer-gap: 64px;
+  --anchor-offset: 98px;
+  --heading-content-gap-mobile: 24px;
+  --eyebrow-heading-gap-mobile: 8px;
+  --card-gap-mobile: 16px;
+  --card-padding-mobile: 20px;
+  --section-block-mobile: 28px;
+  --footer-gap-mobile: 40px;
+
+
+  /* =========================
      TRANSITIONS
   ========================== */
 
@@ -61,4 +81,15 @@
 
   --font-main: "Manrope", sans-serif;
 
+}
+
+@media (max-width: 600px) {
+  :root {
+    --section-block: var(--section-block-mobile);
+    --heading-content-gap: var(--heading-content-gap-mobile);
+    --eyebrow-heading-gap: var(--eyebrow-heading-gap-mobile);
+    --card-gap: var(--card-gap-mobile);
+    --card-padding: var(--card-padding-mobile);
+    --footer-gap: var(--footer-gap-mobile);
+  }
 }

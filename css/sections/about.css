@@ -6,27 +6,6 @@
   background: var(--black);
 }
 
-@media (min-width: 521px) {
-  .about.section {
-    padding-top: 56px;
-    padding-bottom: calc(50.5px - clamp(20px, 3.5vw, 40px) + 12px);
-  }
-}
-
-@media (min-width: 1025px) {
-  .about.section {
-    padding-top: 72px;
-    padding-bottom: calc(50.5px - clamp(20px, 3.5vw, 40px) + 20px);
-  }
-}
-
-@media (max-width: 520px) {
-  .about.section {
-    padding-top: 48px;
-    padding-bottom: 36px;
-  }
-}
-
 .about-layout {
   display: grid;
 

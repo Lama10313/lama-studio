@@ -2,18 +2,72 @@
   background: var(--black);
 }
 
-.projects.section {
-  padding-block: clamp(40px, 5vw, 56px);
+.projects-heading {
+  margin-bottom: var(--heading-content-gap);
 }
 
-.projects-heading {
-  margin-bottom: clamp(28px, 4vw, 48px);
+.projects-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(12px, 2vw, 24px);
+  margin: 0 0 var(--heading-content-gap);
+}
+
+.projects-filter-button {
+  position: relative;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color var(--transition), opacity var(--transition);
+}
+
+.projects-filter-button::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  left: 0;
+  height: 2px;
+  background: var(--yellow);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition);
+}
+
+.projects-filter-button.is-active {
+  color: var(--yellow);
+}
+
+.projects-filter-button.is-active::after {
+  transform: scaleX(1);
+}
+
+.projects-filter-button:hover {
+  color: var(--yellow);
+}
+
+.projects-filter-button:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+.project-card[hidden] {
+  display: none;
 }
 
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(36px, 5vw, 64px) clamp(18px, 2.4vw, 32px);
+  row-gap: var(--card-gap);
+  column-gap: var(--card-gap);
 }
 
 .project-card {
@@ -151,6 +205,10 @@ a.project-card:focus-visible,
 @media (min-width: 761px) and (max-width: 1024px) {
   .project-card--graphic {
     grid-column: span 3;
+  }
+
+  .project-card--shirt {
+    grid-column: 2 / span 3;
   }
 }
 

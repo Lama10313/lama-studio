@@ -3,7 +3,7 @@
 ========================================================= */
 
 .site-footer {
-  padding-block: 80px 40px;
+  padding-block: var(--footer-gap) 40px;
 
   border-top: 1px solid var(--border);
 
@@ -185,7 +185,7 @@
 @media (min-width: 701px) {
 
   .site-footer {
-    padding-block: 56px 32px;
+    padding-block: var(--footer-gap) 32px;
   }
 
   .footer-main {
@@ -221,7 +221,7 @@
   @media (max-width: 520px) {
 
     .site-footer {
-      padding-top: 59px;
+      padding-top: var(--footer-gap-mobile);
     }
 
   }

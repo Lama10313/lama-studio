@@ -10,11 +10,8 @@
   );
 }
 
-@media (min-width: 521px) {
-  .contact.section {
-    padding-top: calc(50.5px - clamp(20px, 3.5vw, 40px) + 12px);
-    padding-bottom: 39px;
-  }
+.contact.section {
+  padding-bottom: 0;
 }
 
 .contact-card {
@@ -223,24 +220,7 @@
 
 }
 
-@media (min-width: 701px) {
-  .contact.section {
-    padding-bottom: 63px;
-  }
-}
-
-@media (min-width: 1025px) {
-  .contact.section {
-    padding-top: calc(50.5px - clamp(20px, 3.5vw, 40px) + 20px);
-  }
-}
-
 @media (max-width: 520px) {
-
-  .contact.section {
-    padding-top: 33px;
-    padding-bottom: 60px;
-  }
 
   .contact-card {
     padding: 32px 22px;

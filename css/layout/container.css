@@ -9,5 +9,11 @@
 
 .section {
   position: relative;
-  padding-block: clamp(72px, 7vw, 96px);
+  padding-block: var(--section-block);
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .section {
+    --section-block: 56px;
+  }
 }
