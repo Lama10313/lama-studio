@@ -218,6 +218,7 @@ function initProjectFilters() {
 
   const buttons = document.querySelectorAll("[data-project-filter]");
   const cards = document.querySelectorAll("[data-project-category]");
+  const status = document.querySelector(".projects-status");
 
   if (!buttons.length || !cards.length) return;
 
@@ -235,6 +236,12 @@ function initProjectFilters() {
         const categories = card.dataset.projectCategory.split(" ");
         card.hidden = category !== "alle" && !categories.includes(category);
       });
+
+      if (status) {
+        const count = Array.from(cards).filter(card => !card.hidden).length;
+        status.textContent = button.textContent.trim() + ": " + count +
+          (count === 1 ? " prosjekt" : " prosjekter");
+      }
     });
   });
 
@@ -302,9 +309,7 @@ function initProjectLightbox() {
     dialog.close();
     unlockPageScroll();
 
-    window.setTimeout(() => {
-      if (returnFocusTo?.isConnected) returnFocusTo.focus();
-    }, 50);
+    returnFocusTo?.focus({ preventScroll: true });
   };
 
   cards.forEach((card) => {
@@ -324,8 +329,7 @@ function initProjectLightbox() {
 
   closeButton.addEventListener("click", closeLightbox);
 
-  dialog.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
+  dialog.addEventListener("cancel", (event) => {
 
     event.preventDefault();
     closeLightbox();
@@ -410,97 +414,6 @@ function initContactForm() {
 
 
 /* =========================================================
-   TESTIMONIALS
-========================================================= */
-
-function initTestimonials() {
-
-  const cards = document.querySelectorAll(".testimonial-card");
-  const reviews = [];
-
-  cards.forEach((card) => {
-
-    const review = card.querySelector(".testimonial-review");
-    const toggle = card.querySelector(".testimonial-review-toggle");
-
-    if (!review || !toggle) return;
-
-    const updateReview = () => {
-      const lineHeight = Number.parseFloat(
-        window.getComputedStyle(review).lineHeight
-      );
-      const needsToggle = review.scrollHeight > lineHeight * 4 + 1;
-      const isExpanded =
-        needsToggle && toggle.getAttribute("aria-expanded") === "true";
-
-      toggle.hidden = !needsToggle;
-      card.classList.toggle("testimonial-card--short-review", !needsToggle);
-
-      if (!needsToggle) {
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.textContent = "Les hele omtalen";
-        review.classList.remove("testimonial-review--collapsed");
-        review.style.maxHeight = "";
-        return;
-      }
-
-      review.classList.toggle("testimonial-review--collapsed", !isExpanded);
-      review.style.maxHeight = isExpanded ? "none" : "";
-    };
-
-    reviews.push(updateReview);
-    updateReview();
-
-    toggle.addEventListener("click", () => {
-
-      const isExpanded = toggle.getAttribute("aria-expanded") === "true";
-
-      if (isExpanded) {
-
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.textContent = "Les hele omtalen";
-        review.style.maxHeight = `${review.getBoundingClientRect().height}px`;
-        void review.offsetHeight;
-        review.classList.add("testimonial-review--collapsed");
-        review.style.maxHeight = `${Number.parseFloat(
-          window.getComputedStyle(review).lineHeight
-        ) * 4}px`;
-
-      } else {
-
-        toggle.setAttribute("aria-expanded", "true");
-        toggle.textContent = "Vis mindre";
-        review.classList.remove("testimonial-review--collapsed");
-        review.style.maxHeight = `${review.scrollHeight}px`;
-
-      }
-
-    });
-
-    review.addEventListener("transitionend", (event) => {
-
-      if (event.propertyName !== "max-height") return;
-
-      if (toggle.getAttribute("aria-expanded") === "true") {
-        review.style.maxHeight = "none";
-      } else {
-        review.style.maxHeight = "";
-      }
-
-    });
-
-  });
-
-  window.addEventListener("resize", () => {
-    window.requestAnimationFrame(() => {
-      reviews.forEach((updateReview) => updateReview());
-    });
-  });
-
-}
-
-
-/* =========================================================
    INITIALIZE
 ========================================================= */
 
@@ -512,7 +425,6 @@ function init() {
   initHeaderScrollState();
   initContactForm();
   initFooterYear();
-  initTestimonials();
   initProjectFilters();
   initProjectLightbox();
   initScrollSpy();

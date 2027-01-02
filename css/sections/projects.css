@@ -2,8 +2,9 @@
   background: var(--black);
 }
 
-.projects-heading {
-  margin-bottom: var(--heading-content-gap);
+.projects-heading h2 {
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+  text-wrap: balance;
 }
 
 .projects-filter {
@@ -26,7 +27,7 @@
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  transition: color var(--transition), opacity var(--transition);
+  transition: color var(--transition);
 }
 
 .projects-filter-button::after {
@@ -59,39 +60,72 @@
   outline-offset: 3px;
 }
 
+@media (max-width: 30rem) {
+  .projects-filter {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px var(--card-gap);
+  }
+
+  .projects-filter-button {
+    padding-inline: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Announce results without moving keyboard focus off the selected filter. */
+.projects-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 .project-card[hidden] {
   display: none;
 }
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  row-gap: var(--card-gap);
-  column-gap: var(--card-gap);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 52px) var(--card-gap);
 }
 
 .project-card {
-  position: relative;
-  grid-column: span 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  scroll-margin-block-start: var(--anchor-offset);
+  row-gap: clamp(16px, 1.5vw, 22px);
   color: inherit;
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
-.project-card--featured {
-  grid-column: span 3;
+@media (min-width: 760px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Keep an odd final result centered at exactly one column, even after filtering. */
+  .project-card:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - var(--card-gap)) / 2);
+  }
 }
 
 .project-card-image {
-  aspect-ratio: 1;
+  grid-area: 1 / 1;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  align-self: start;
   overflow: hidden;
   border: 1px solid var(--border-light);
   border-radius: var(--radius-md);
   background: var(--black-card);
   transition: border-color var(--transition);
-}
-
-.project-card--featured .project-card-image {
-  aspect-ratio: 1.44;
 }
 
 .project-card-image img {
@@ -101,40 +135,63 @@
   object-fit: contain;
 }
 
+/* Extend the original backgrounds without cropping the artwork. */
+.project-card--mc .project-card-image { background: #000; }
+.project-card--business .project-card-image { background: #efefef; }
+.project-card--amio .project-card-image { background: #f4f0e5; }
+
 .project-card-content {
-  padding-top: clamp(16px, 1.6vw, 22px);
+  grid-area: 2 / 1;
+  display: grid;
+  align-content: start;
+  gap: 8px;
 }
 
 .project-card-type {
   color: var(--yellow);
-  font-size: 12px;
+  font-size: .75rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  line-height: 1.5;
+  letter-spacing: .08em;
   text-transform: uppercase;
 }
 
 .project-card-content h3 {
-  margin: 6px 0 8px;
-  font-size: clamp(22px, 2vw, 26px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
   line-height: 1.2;
   transition: color var(--transition);
 }
 
-.project-card--featured h3 {
-  font-size: clamp(26px, 2.6vw, 34px);
+.project-action-icon {
+  flex: 0 0 1.125rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .project-card-description {
-  max-width: 54ch;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 56ch;
   text-wrap: pretty;
 }
 
-/* Extend the preview control across the entire project. */
+/* The native preview button shares both tracks with the image and copy. */
 .project-card-action {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  grid-area: 1 / 1 / -1 / -1;
+  z-index: 1;
+  scroll-margin-block-start: var(--anchor-offset);
+  place-self: stretch;
+  padding: 0;
   border: 0;
   background: transparent;
   cursor: zoom-in;
@@ -147,78 +204,17 @@ a.project-card:focus-visible,
   border-radius: var(--radius-md);
 }
 
+.project-card:focus-within .project-card-image {
+  border-color: var(--yellow);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .project-card:hover .project-card-image {
-    border-color: color-mix(in srgb, var(--yellow) 45%, transparent);
+    border-color: color-mix(in srgb, var(--yellow) 55%, transparent);
   }
 
   .project-card:hover h3 {
     color: var(--yellow);
-  }
-}
-
-@media (max-width: 760px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .project-card {
-    grid-column: auto;
-    width: min(100%, 520px);
-    justify-self: center;
-  }
-
-  .project-card--featured {
-    width: 100%;
-  }
-}
-
-/* Graphic design artwork */
-.project-card--graphic .project-card-image {
-  aspect-ratio: 4 / 3;
-  background: var(--artwork-background, var(--black-card));
-}
-
-.project-card--mc {
-  --artwork-background: #000;
-}
-
-.project-card--business {
-  --artwork-background: #efefef;
-}
-
-.project-card--shirt {
-  --artwork-background: var(--black-light);
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .project-card--graphic .project-card-image img {
-    transform: scale(0.98);
-    transition: transform var(--transition);
-  }
-
-  .project-card--graphic:hover .project-card-image img {
-    transform: scale(1);
-  }
-}
-
-@media (min-width: 761px) and (max-width: 1024px) {
-  .project-card--graphic {
-    grid-column: span 3;
-  }
-
-  .project-card--shirt {
-    grid-column: 2 / span 3;
-  }
-}
-
-@media (min-width: 641px) and (max-width: 760px) {
-  .projects-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .project-card--featured {
-    grid-column: 1 / -1;
   }
 }
 
@@ -227,15 +223,14 @@ a.project-card:focus-visible,
 ========================================================= */
 
 .project-lightbox {
-  width: min(90vw, 1200px);
-  height: min(90vh, 900px);
-  max-width: none;
-  max-height: none;
+  width: fit-content;
+  max-width: 92vw;
+  max-height: 94dvh;
   padding: 0;
-  overflow: visible;
+  overflow: auto;
 
   color: var(--white);
-  background: transparent;
+  background: var(--black);
   border: 0;
 }
 
@@ -256,40 +251,30 @@ body.project-lightbox-open {
 }
 
 .project-lightbox-content {
-  position: relative;
   display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 6px;
 }
 
 .project-lightbox-image {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 90vw;
-  max-height: 85vh;
+  grid-column: 1 / -1;
+  justify-self: center;
+  max-width: min(88vw, 1200px);
+  max-height: min(900px, calc(90dvh - 68px));
   object-fit: contain;
-  object-position: center;
 }
 
 .project-lightbox-title {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  clip-path: inset(50%);
+  grid-area: 1 / 1;
+  font-size: 1rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .project-lightbox-close {
-  position: absolute;
-  z-index: 1;
-  top: 12px;
-  right: 12px;
-
+  grid-area: 1 / 2;
   display: grid;
   place-items: center;
   width: 44px;
@@ -304,11 +289,6 @@ body.project-lightbox-open {
 
 .project-lightbox-close:hover {
   color: var(--yellow);
-}
-
-.project-lightbox-close:focus-visible {
-  outline: 2px solid var(--yellow);
-  outline-offset: 4px;
 }
 
 .project-lightbox-close svg {
